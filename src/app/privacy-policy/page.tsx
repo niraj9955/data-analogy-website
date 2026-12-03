@@ -3,9 +3,9 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | DataAnalogy.Com",
+  title: "Privacy Policy | Data Analogy",
   description:
-    "Learn how DataAnalogy.Com collects, uses, and protects your personal information.",
+    "Learn how Data Analogy collects, uses, and protects your personal information.",
 };
 
 const sections = [
@@ -100,7 +100,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <p className="text-gray-600 text-lg leading-relaxed mb-10">
-          DataAnalogy.Com (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting your privacy.
+          Data Analogy (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting your privacy.
           This Privacy Policy explains what information we collect when you use our
           website, how we use it, and the choices you have. By using this website,
           you agree to the practices described in this policy.
@@ -126,7 +126,7 @@ export default function PrivacyPolicyPage() {
 
       <footer className="border-t border-gray-200 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-gray-500">
-          &copy;{new Date().getFullYear()} DataAnalogy.Com. All rights reserved.
+          &copy;{new Date().getFullYear()} Data Analogy. All rights reserved.
         </div>
       </footer>
     </div>

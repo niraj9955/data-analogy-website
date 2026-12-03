@@ -3,16 +3,16 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | DataAnalogy.Com",
+  title: "Terms of Service | Data Analogy",
   description:
-    "Terms of service and disclaimer for using the DataAnalogy.Com website and services.",
+    "Terms of service and disclaimer for using the Data Analogy website and services.",
 };
 
 const terms = [
   {
     title: "1. Acceptance of Terms",
     body: [
-      "By accessing and using the DataAnalogy.Com website (the \"Site\"), you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the Site. We reserve the right to modify these terms at any time, and such modifications will be effective immediately upon posting on this page.",
+      "By accessing and using the Data Analogy website (the \"Site\"), you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the Site. We reserve the right to modify these terms at any time, and such modifications will be effective immediately upon posting on this page.",
     ],
   },
   {
@@ -25,21 +25,21 @@ const terms = [
   {
     title: "3. Intellectual Property",
     body: [
-      "All content on the Site — including text, graphics, logos, images, blog articles, and design — is the property of DataAnalogy.Com or its content suppliers and is protected by applicable intellectual property laws. You may not reproduce, distribute, modify, or reuse any portion of the Site without our prior written consent.",
+      "All content on the Site — including text, graphics, logos, images, blog articles, and design — is the property of Data Analogy or its content suppliers and is protected by applicable intellectual property laws. You may not reproduce, distribute, modify, or reuse any portion of the Site without our prior written consent.",
     ],
   },
   {
     title: "4. Service Enquiries and Engagements",
     body: [
-      "Submitting a contact form or enquiry through the Site does not create a client relationship. Any engagement for services will be governed by a separate written agreement or statement of work agreed between you and DataAnalogy.Com.",
+      "Submitting a contact form or enquiry through the Site does not create a client relationship. Any engagement for services will be governed by a separate written agreement or statement of work agreed between you and Data Analogy.",
       "We strive to respond to all enquiries in a timely manner but do not guarantee a specific response timeframe.",
     ],
   },
   {
     title: "5. Limitation of Liability",
     body: [
-      "The Site and its content are provided on an \"as is\" and \"as available\" basis without warranties of any kind, either express or implied. To the fullest extent permitted by law, DataAnalogy.Com disclaims all warranties, including but not limited to implied warranties of merchantability and fitness for a particular purpose.",
-      "In no event will DataAnalogy.Com be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of, or inability to use, the Site.",
+      "The Site and its content are provided on an \"as is\" and \"as available\" basis without warranties of any kind, either express or implied. To the fullest extent permitted by law, Data Analogy disclaims all warranties, including but not limited to implied warranties of merchantability and fitness for a particular purpose.",
+      "In no event will Data Analogy be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of, or inability to use, the Site.",
     ],
   },
   {
@@ -51,7 +51,7 @@ const terms = [
 ];
 
 const disclaimer = [
-  "The information provided on this website is for general informational purposes only. While we make reasonable efforts to keep the content accurate and up to date, DataAnalogy.Com makes no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the website or the information contained on it.",
+  "The information provided on this website is for general informational purposes only. While we make reasonable efforts to keep the content accurate and up to date, Data Analogy makes no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the website or the information contained on it.",
   "Any reliance you place on such information is strictly at your own risk. Examples of project outcomes, statistics, and metrics shown on this website are illustrative of our experience and are not a guarantee of future results. In no event will we be liable for any loss or damage arising from the use of this website.",
 ];
 
@@ -115,7 +115,7 @@ export default function TermsOfServicePage() {
 
       <footer className="border-t border-gray-200 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-gray-500">
-          &copy;{new Date().getFullYear()} DataAnalogy.Com. All rights reserved.
+          &copy;{new Date().getFullYear()} Data Analogy. All rights reserved.
         </div>
       </footer>
     </div>

@@ -1,5 +1,25 @@
-// SQLite fallback schema for local development
-// This file is used when MongoDB is not available
+// ─────────────────────────────────────────────────────────────────────────────
+// MONGODB SCHEMA — Use this for production deployment
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// STEPS TO SWITCH FROM SQLITE TO MONGODB:
+//
+// 1. Replace prisma/schema.prisma with this file's content
+//    cp prisma/schema.mongodb.prisma prisma/schema.prisma
+//
+// 2. Update .env with your MongoDB connection string:
+//    DATABASE_URL="mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/data-analogy?retryWrites=true&w=majority"
+//    OR for local MongoDB:
+//    DATABASE_URL="mongodb://localhost:27017/data-analogy"
+//
+// 3. Generate Prisma client and push schema:
+//    bun run db:generate
+//    bun run db:push
+//
+// 4. Seed the database:
+//    bun run db:seed
+//
+// ─────────────────────────────────────────────────────────────────────────────
 
 generator client {
   provider = "prisma-client-js"
@@ -13,7 +33,7 @@ datasource db {
 // ─── SITE CONFIGURATION (single row — template settings) ─────────────────
 
 model SiteConfig {
-  id              String   @id @default(cuid())
+  id              String   @id @default(cuid()) @map("_id")
   companyName     String   @default("Data Analogy")
   tagline         String   @default("Turning Enterprise Data Into Scalable Solutions")
   description     String   @default("Technology services company focused on SAP data migration, software development, and data analytics.")
@@ -51,7 +71,7 @@ model SiteConfig {
 // ─── SERVICES ──────────────────────────────────────────────────────────────
 
 model Service {
-  id        String   @id @default(cuid())
+  id        String   @id @default(cuid()) @map("_id")
   title     String
   desc      String
   icon      String   @default("Code2")
@@ -66,7 +86,7 @@ model Service {
 // ─── PILLARS ───────────────────────────────────────────────────────────────
 
 model Pillar {
-  id          String   @id @default(cuid())
+  id          String   @id @default(cuid()) @map("_id")
   title       String
   desc        String
   icon        String   @default("Target")
@@ -82,7 +102,7 @@ model Pillar {
 // ─── INDUSTRIES ────────────────────────────────────────────────────────────
 
 model Industry {
-  id        String   @id @default(cuid())
+  id        String   @id @default(cuid()) @map("_id")
   name      String
   icon      String   @default("Factory")
   desc      String
@@ -96,7 +116,7 @@ model Industry {
 // ─── BLOG POSTS ────────────────────────────────────────────────────────────
 
 model Blog {
-  id        String   @id @default(cuid())
+  id        String   @id @default(cuid()) @map("_id")
   slug      String   @unique
   title     String
   excerpt   String
@@ -113,7 +133,7 @@ model Blog {
 // ─── CONTACT SUBMISSIONS ───────────────────────────────────────────────────
 
 model ContactSubmission {
-  id        String   @id @default(cuid())
+  id        String   @id @default(cuid()) @map("_id")
   name      String
   email     String
   message   String
@@ -124,7 +144,7 @@ model ContactSubmission {
 // ─── NAV LINKS (configurable) ──────────────────────────────────────────────
 
 model NavLink {
-  id        String   @id @default(cuid())
+  id        String   @id @default(cuid()) @map("_id")
   label     String
   href      String
   order     Int      @default(0)
