@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-// Closest free equivalent of TCS.com's "Basis Grotesque" — used site-wide
-// for headings AND body, exactly like tcs.com uses a single grotesque family
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
+// Inter — crisp neo-grotesque, the modern corporate standard for enterprise sites.
+// Excellent readability at all sizes, zero rendering quirks across platforms.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -80,7 +80,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${hanken.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${inter.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
         {children}
         <Toaster />

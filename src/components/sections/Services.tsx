@@ -8,6 +8,9 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/Reveal";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { slugify } from "@/lib/slug";
 import { getIcon, type LucideIcon } from "@/lib/icons";
 import type { ServiceData } from "@/lib/types";
 
@@ -37,9 +40,14 @@ export function ServicesSection({ services }: { services: ServiceData[] }) {
             const Icon: LucideIcon = getIcon(service.icon);
             return (
               <Reveal key={service.id} delay={(index % 3) * 0.12}>
+              <Link
+                href={`/services/${slugify(service.title)}`}
+                className="block h-full"
+                aria-label={`View ${service.title} details`}
+              >
               <Card
- className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gray-50 border-gray-200"
->
+                className="group h-full hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gray-50 border-gray-200"
+              >
               <CardHeader className="pb-3">
   <div className="flex items-center gap-3">
     <div
@@ -54,8 +62,13 @@ export function ServicesSection({ services }: { services: ServiceData[] }) {
 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600 leading-relaxed">{service.desc}</p>
+                  <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-cyan-700 group-hover:gap-3 transition-all">
+                    Learn More
+                    <ArrowRight size={15} />
+                  </span>
                 </CardContent>
               </Card>
+              </Link>
               </Reveal>
             );
           })}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/Reveal";
 import type { BlogData } from "@/lib/types";
@@ -65,9 +65,10 @@ export function BlogSection({ blogs }: { blogs: BlogData[] }) {
           }}
         >
           {blogs.map((blog) => (
-            <div
+            <a
               key={blog.id}
-              className="shrink-0 w-[320px] sm:w-[400px] lg:w-[500px] rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer group"
+              href={`/blogs/${blog.slug}`}
+              className="shrink-0 w-[320px] sm:w-[400px] lg:w-[500px] rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 group block"
               style={{ scrollSnapAlign: "start" }}
             >
               <div
@@ -98,8 +99,12 @@ export function BlogSection({ blogs }: { blogs: BlogData[] }) {
                     })}
                   </span>
                 </div>
+                <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-cyan-700 group-hover:gap-3 transition-all">
+                  Read Article
+                  <ArrowRight size={15} />
+                </span>
               </div>
-            </div>
+            </a>
           ))}
         </div>
         </Reveal>
