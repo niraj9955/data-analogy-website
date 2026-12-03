@@ -188,4 +188,70 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       "Quarterly value delivery instead of a distant transformation finish line",
     ],
   },
+
+  "game-development": {
+    tagline: "Game development with a production pipeline — prototypes, vertical slices, and launches that pass certification",
+    overview: [
+      "Games are the most cross-disciplinary software a studio can build — art, design, engineering, and audio evolving together under one frame budget. We bring software-engineering discipline to game production: playable builds every week, automated asset validation, data-driven tuning, and release engineering rehearsed before launch week.",
+      "From mobile titles to multiplatform releases, our game practice covers the full pipeline — prototyping the core loop, building the vertical slice, production with clean handoff formats, and the certification checklist that keeps store submissions to one attempt.",
+    ],
+    offerings: [
+      { title: "Prototype & Vertical Slice", desc: "The core loop proven playable in days, then one slice built to final quality so scope and cost become measurable facts." },
+      { title: "Gameplay & Systems Engineering", desc: "Combat, economy, progression, and physics systems built data-driven, so designers tune without engineering tickets." },
+      { title: "Multiplatform Porting", desc: "Input, performance, and UI adapted per platform — abstracted from the start so PC, console, and mobile ports stay weeks, not quarters." },
+      { title: "Release & Certification Engineering", desc: "Per-platform build pipelines, TRC/XR/lotcheck requirements from day one, and a rehearsed day-one patch path." },
+      { title: "LiveOps & Telemetry", desc: "Crash dashboards, player funnels, and severity-based response rules live from launch hour." },
+    ],
+    process: [
+      { step: "Prototype", desc: "Prove the core loop with grey-box art — if it isn't fun with placeholder cubes, no polish will save it." },
+      { step: "Slice", desc: "Build one section to final quality; lock scope, art direction, and performance budget on real evidence." },
+      { step: "Produce", desc: "Parallel content tracks with validated handoffs, weekly playable builds, and bug triage by impact." },
+      { step: "Ship", desc: "Certification rehearsed, stores prepared, day-one patch path tested — launch becomes execution." },
+    ],
+    benefits: [
+      "Playable builds every single week — problems surface while they are cheap",
+      "Scope that stays honest: the vertical slice prices features before they multiply",
+      "Certification passed on the first attempt, not discovered in submission week",
+      "Multiplatform planned from the slice, so ports don't rebuild the game",
+      "Launch-week telemetry and on-call rules ready before the store says yes",
+    ],
+  },
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Robust matching: production/admin service titles change over time and often
+// differ from the seed (" Application Development", "Data Science Solutions",
+// "Game Development Division"...). Resolve ANY title/slug to the closest
+// SERVICE_DETAILS entry so every service page shows full detail content.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const DETAIL_MATCH_RULES: Array<[RegExp, string]> = [
+  // SAP first — "SAP Data Migration", "S/4HANA conversion", "migration services"
+  [/\bsap\b|s\s*\/\s*4\s*hana|\bhana\b|migrat/, "sap-data-migration"],
+  // Game development before generic "app/development" rules
+  [/\bgame\b|\bgaming\b|\bunity\b|\bunreal\b|\bplayer\b/, "game-development"],
+  // Application / mobile development — " Application Development", "Mobile App Dev"
+  [/\bmobile\b|\bapp\b|\bapplication\b|smartphone|\bios\b|\bandroid\b|\bflutter\b|\breact native\b/, "mobile-app-dev"],
+  // Web development
+  [/\bweb\b|\bwebsite\b|\bportal\b|mern|frontend|\bseo\b|\bnext\.?js\b/, "web-development"],
+  // Data analytics / data science — " Data Science Solutions", "Data Analytics", BI
+  [/analytic|\bscience\b|insight|dashboard|\bbi\b|warehouse|power\s*bi|\breporting\b|\bdata\b/, "data-analytics"],
+  // Software / custom development / modernisation
+  [/software|custom|\bplatform\b|moderni|legacy|\bsaas\b|enterprise application|\bdevelopment\b|\bdev\b/, "software-dev"],
+  // Consulting last — "Tech Consulting", "Digital Transformation", advisory
+  [/consult|advisory|strategy|transform|roadmap|\btech\b|technology|\bdigital\b|\bit\b/, "tech-consulting"],
+];
+
+/**
+ * Resolve a service title and/or URL slug to the closest SERVICE_DETAILS key.
+ * Exact slug match wins; otherwise ordered keyword rules run against
+ * "<title> <slug>" so admin-renamed services still get full detail content.
+ */
+export function getServiceDetailKey(slug: string, title?: string): string | undefined {
+  if (SERVICE_DETAILS[slug]) return slug;
+  const hay = `${title ?? ""} ${slug.replace(/-/g, " ")}`.toLowerCase();
+  for (const [pattern, key] of DETAIL_MATCH_RULES) {
+    if (pattern.test(hay)) return key;
+  }
+  return undefined;
+}

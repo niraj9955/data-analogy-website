@@ -6,6 +6,10 @@ import { Badge } from "@/components/ui/badge";
 import { db } from "@/lib/db";
 import type { BlogData } from "@/lib/types";
 import { BLOG_ARTICLES, type ArticleSection } from "@/lib/blog-articles";
+import { BLOG_META } from "@/lib/blog-meta";
+import { getChromeData } from "@/lib/site-chrome";
+import { Navbar } from "@/components/sections/Navbar";
+import { Footer } from "@/components/sections/Footer";
 
 const SITE_URL = "https://www.dataanalogy.com";
 
@@ -27,13 +31,87 @@ async function getBlog(slug: string): Promise<BlogData | null> {
   }
 }
 
+/**
+ * Static fallback: when the DB has no row for this slug (older production
+ * seeds, fresh environments), the article still renders from the local
+ * article files + static metadata — so no written blog ever 404s.
+ */
+function staticBlog(slug: string): BlogData | null {
+  const meta = BLOG_META[slug];
+  const article = BLOG_ARTICLES[slug];
+  if (!meta || !article) return null;
+  const content = article.sections
+    .flatMap((s) => [...(s.paragraphs ?? []), ...(s.bullets ?? [])])
+    .join("\n\n");
+  return {
+    id: `static-${slug}`,
+    slug,
+    title: meta.title,
+    excerpt: meta.excerpt,
+    content,
+    category: meta.category,
+    author: meta.author,
+    date: meta.date,
+    image: meta.image,
+    published: true,
+  };
+}
+
+async function getRelated(slug: string, category: string): Promise<BlogData[]> {
+  const candidates: BlogData[] = [];
+  const seen = new Set<string>();
+
+  // DB posts first (real, published, freshest)
+  try {
+    const rows = await db.blog.findMany({
+      where: { published: true },
+      orderBy: { date: "desc" },
+      take: 12,
+    });
+    for (const b of rows) {
+      if (b.slug === slug) continue;
+      seen.add(b.slug);
+      candidates.push({
+        ...b,
+        date: b.date.toISOString(),
+        createdAt: b.createdAt.toISOString(),
+        updatedAt: b.updatedAt.toISOString(),
+      });
+    }
+  } catch {
+    // DB unreachable — static candidates below still fill the section
+  }
+
+  // Static candidates from BLOG_META (skip slugs already covered by the DB)
+  for (const [s, meta] of Object.entries(BLOG_META)) {
+    if (s === slug || seen.has(s)) continue;
+    if (!BLOG_ARTICLES[s]) continue;
+    candidates.push({
+      id: `static-${s}`,
+      slug: s,
+      title: meta.title,
+      excerpt: meta.excerpt,
+      content: "",
+      category: meta.category,
+      author: meta.author,
+      date: meta.date,
+      image: meta.image,
+      published: true,
+    });
+  }
+
+  const same = candidates.filter((b) => b.category === category);
+  const others = candidates.filter((b) => b.category !== category);
+  return [...same, ...others].slice(0, 3);
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const blog = await getBlog(slug);
+  const blog = (await getBlog(slug)) ?? staticBlog(slug);
   if (!blog) return { title: "Blog | Data Analogy" };
   return {
     title: `${blog.title} | Data Analogy`,
@@ -84,39 +162,17 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const blog = await getBlog(slug);
+  const blog = (await getBlog(slug)) ?? staticBlog(slug);
   if (!blog) notFound();
 
+  const { siteConfig, navLinks } = await getChromeData();
   const article = BLOG_ARTICLES[slug];
   const plainBody =
     article?.sections
       .flatMap((s) => [...(s.paragraphs ?? []), ...(s.bullets ?? [])])
       .join(" ") ?? blog.content;
   const minutes = readingMinutes(plainBody || blog.excerpt);
-
-  // related posts: same category first, then most recent others
-  let related: BlogData[] = [];
-  try {
-    const all = await db.blog.findMany({
-      where: { published: true },
-      orderBy: { date: "desc" },
-      take: 12,
-    });
-    const mapped: BlogData[] = all
-      .filter((b) => b.slug !== slug)
-      .map((b) => ({
-        ...b,
-        date: b.date.toISOString(),
-        createdAt: b.createdAt.toISOString(),
-        updatedAt: b.updatedAt.toISOString(),
-      }));
-    related = [
-      ...mapped.filter((b) => b.category === blog.category),
-      ...mapped.filter((b) => b.category !== blog.category),
-    ].slice(0, 3);
-  } catch {
-    related = [];
-  }
+  const related = await getRelated(slug, blog.category);
 
   const jsonLd = [
     {
@@ -132,7 +188,7 @@ export default async function BlogDetailPage({
         logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` },
       },
       datePublished: blog.date,
-      dateModified: blog.updatedAt,
+      dateModified: blog.date,
       mainEntityOfPage: `${SITE_URL}/blogs/${slug}`,
     },
     {
@@ -147,117 +203,123 @@ export default async function BlogDetailPage({
   ];
 
   return (
-    <main className="bg-white min-h-screen">
+    <div className="min-h-screen flex flex-col bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* header band */}
-      <div className="bg-[#071629] pt-24 lg:pt-28 pb-10">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <Link
-            href="/#blog"
-            className="flex w-fit items-center gap-2 text-white/70 hover:text-white text-sm font-medium mb-6 transition-colors"
-          >
-            <ArrowLeft size={16} /> Back to Blogs
-          </Link>
-          <Badge className="bg-cyan-600 text-white mb-4">{blog.category}</Badge>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight mb-6">
-            {blog.title}
-          </h1>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/60">
-            <span className="inline-flex items-center gap-2">
-              <User size={15} /> {blog.author}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <CalendarDays size={15} />
-              {new Date(blog.date).toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-              })}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Clock size={15} /> {minutes} min read
-            </span>
-          </div>
-        </div>
-      </div>
+      <Navbar navLinks={navLinks} companyName={siteConfig.companyName} linkPrefix="/" />
 
-      {/* hero image */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 -mb-2 mt-8">
-        <div
-          className="w-full aspect-[16/8] rounded-2xl bg-cover bg-center shadow-lg"
-          style={{ backgroundImage: `url(${blog.image})` }}
-          role="img"
-          aria-label={blog.title}
-        />
-      </div>
-
-      {/* article body */}
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
-        <p className="text-lg text-gray-500 leading-relaxed border-l-4 border-cyan-500 pl-5 mb-8 italic">
-          {blog.excerpt}
-        </p>
-
-        {article
-          ? article.sections.map((s, i) => <RichSection key={i} section={s} />)
-          : blog.content
-              .split(/\n\s*\n/)
-              .filter(Boolean)
-              .map((p, i) => (
-                <p key={i} className="text-gray-700 leading-relaxed text-[1.05rem] mb-5">
-                  {p}
-                </p>
-              ))}
-
-        {/* CTA */}
-        <div className="mt-12 rounded-2xl bg-[#071629] p-8 text-center">
-          <h3 className="text-white text-xl sm:text-2xl font-bold mb-3">
-            Need help applying this in your organisation?
-          </h3>
-          <p className="text-white/70 mb-6">
-            Data Analogy helps enterprises build migration, analytics, and software
-            capabilities that hold up in production.
-          </p>
-          <Link
-            href="/#contact"
-            className="inline-flex items-center gap-2 bg-cyan-600 hover:bg-cyan-700 text-white font-medium rounded-full px-7 py-3 transition-colors"
-          >
-            Talk to Our Team <ArrowRight size={16} />
-          </Link>
-        </div>
-      </article>
-
-      {/* related posts */}
-      {related.length > 0 && (
-        <section className="border-t bg-gray-50 py-14">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-8">Keep Reading</h2>
-            <div className="grid sm:grid-cols-3 gap-6">
-              {related.map((b) => (
-                <Link
-                  key={b.id}
-                  href={`/blogs/${b.slug}`}
-                  className="group rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow"
-                >
-                  <div
-                    className="h-36 bg-cover bg-center"
-                    style={{ backgroundImage: `url(${b.image})` }}
-                  />
-                  <div className="p-5">
-                    <p className="text-xs text-cyan-700 font-semibold mb-1.5">{b.category}</p>
-                    <h3 className="font-bold text-gray-900 leading-snug group-hover:text-cyan-700 transition-colors line-clamp-2">
-                      {b.title}
-                    </h3>
-                  </div>
-                </Link>
-              ))}
+      <main className="flex-1">
+        {/* header band */}
+        <div className="bg-[#071629] pt-24 lg:pt-28 pb-10">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6">
+            <Link
+              href="/#blog"
+              className="flex w-fit items-center gap-2 text-white/70 hover:text-white text-sm font-medium mb-6 transition-colors"
+            >
+              <ArrowLeft size={16} /> Back to Blogs
+            </Link>
+            <Badge className="bg-cyan-600 text-white mb-4">{blog.category}</Badge>
+            <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight mb-6">
+              {blog.title}
+            </h1>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/60">
+              <span className="inline-flex items-center gap-2">
+                <User size={15} /> {blog.author}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CalendarDays size={15} />
+                {new Date(blog.date).toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Clock size={15} /> {minutes} min read
+              </span>
             </div>
           </div>
-        </section>
-      )}
-    </main>
+        </div>
+
+        {/* hero image */}
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 -mb-2 mt-8">
+          <div
+            className="w-full aspect-[16/8] rounded-2xl bg-cover bg-center shadow-lg"
+            style={{ backgroundImage: `url(${blog.image})` }}
+            role="img"
+            aria-label={blog.title}
+          />
+        </div>
+
+        {/* article body */}
+        <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+          <p className="text-lg text-gray-500 leading-relaxed border-l-4 border-cyan-500 pl-5 mb-8 italic">
+            {blog.excerpt}
+          </p>
+
+          {article
+            ? article.sections.map((s, i) => <RichSection key={i} section={s} />)
+            : blog.content
+                .split(/\n\s*\n/)
+                .filter(Boolean)
+                .map((p, i) => (
+                  <p key={i} className="text-gray-700 leading-relaxed text-[1.05rem] mb-5">
+                    {p}
+                  </p>
+                ))}
+
+          {/* CTA */}
+          <div className="mt-12 rounded-2xl bg-[#071629] p-8 text-center">
+            <h3 className="text-white text-xl sm:text-2xl font-bold mb-3">
+              Need help applying this in your organisation?
+            </h3>
+            <p className="text-white/70 mb-6">
+              Data Analogy helps enterprises build migration, analytics, and software
+              capabilities that hold up in production.
+            </p>
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-2 bg-cyan-600 hover:bg-cyan-700 text-white font-medium rounded-full px-7 py-3 transition-colors"
+            >
+              Talk to Our Team <ArrowRight size={16} />
+            </Link>
+          </div>
+        </article>
+
+        {/* related posts */}
+        {related.length > 0 && (
+          <section className="border-t bg-gray-50 py-14">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6">
+              <h2 className="text-2xl font-bold text-gray-900 mb-8">Keep Reading</h2>
+              <div className="grid sm:grid-cols-3 gap-6">
+                {related.map((b) => (
+                  <Link
+                    key={b.id}
+                    href={`/blogs/${b.slug}`}
+                    className="group rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow"
+                  >
+                    <div
+                      className="h-36 bg-cover bg-center"
+                      style={{ backgroundImage: `url(${b.image})` }}
+                    />
+                    <div className="p-5">
+                      <p className="text-xs text-cyan-700 font-semibold mb-1.5">{b.category}</p>
+                      <h3 className="font-bold text-gray-900 leading-snug group-hover:text-cyan-700 transition-colors line-clamp-2">
+                        {b.title}
+                      </h3>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+
+      <Footer siteConfig={siteConfig} />
+    </div>
   );
 }

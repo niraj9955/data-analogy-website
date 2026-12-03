@@ -1,33 +1,12 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
+import { BLOG_META } from "@/lib/blog-meta";
+import { slugify } from "@/lib/slug";
 
 const BASE_URL = "https://www.dataanalogy.com";
 
-// Fallbacks keep the sitemap correct even when the DB is unreachable at build
-const FALLBACK_BLOG_SLUGS = [
-  "sap-data-migration",
-  "data-accuracy-over-speed",
-  "scalable-saas",
-  "data-analytics-decisions",
-  "software-architecture-stability",
-  "data-validation-sap-migration",
-  "system-modernization-mistakes",
-  "data-centric-system-design",
-  "clean-data-analytics",
-  "enterprise-scalability-challenges",
-  "automation-data-migration",
-  "secure-enterprise-applications",
-  "erp-customization-maintainability",
-  "data-governance-enterprises",
-  "analytics-business-workflows",
-  "technical-debt-management",
-  "saas-observability",
-  "data-integration-challenges",
-  "enterprise-documentation",
-  "future-ready-enterprise-systems",
-];
-
-const SERVICE_SLUGS = [
+// Fallback keeps the sitemap correct even when the DB is unreachable at build
+const FALLBACK_SERVICE_SLUGS = [
   "sap-data-migration",
   "mobile-app-dev",
   "web-development",
@@ -39,30 +18,55 @@ const SERVICE_SLUGS = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
 
-  let blogUrls: MetadataRoute.Sitemap = FALLBACK_BLOG_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/blogs/${slug}`,
-    lastModified,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
+  // ── Blogs: every static article slug ∪ DB blog slugs ──────────────────────
+  // The union guarantees all written articles are listed even when the DB
+  // (older seed snapshot) is missing some of them.
+  const blogSlugs = new Set(Object.keys(BLOG_META));
   try {
     const blogs = await db.blog.findMany({
       where: { published: true },
-      select: { slug: true, updatedAt: true },
+      select: { slug: true },
       orderBy: { date: "desc" },
       take: 200,
     });
-    if (blogs.length > 0) {
-      blogUrls = blogs.map((b) => ({
-        url: `${BASE_URL}/blogs/${b.slug}`,
-        lastModified: b.updatedAt,
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
+    for (const b of blogs) blogSlugs.add(b.slug);
+  } catch {
+    // DB unreachable — static slugs already in place
+  }
+
+  const blogUrls: MetadataRoute.Sitemap = [...blogSlugs].map((slug) => ({
+    url: `${BASE_URL}/blogs/${slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  // ── Services: slugs from the LIVE service titles (admin can rename them),
+  // falling back to the static list when the DB is unreachable ────────────────
+  let serviceUrls: MetadataRoute.Sitemap = FALLBACK_SERVICE_SLUGS.map((slug) => ({
+    url: `${BASE_URL}/services/${slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+  try {
+    const services = await db.service.findMany({
+      where: { active: true },
+      select: { title: true },
+    });
+    const slugs = [
+      ...new Set(services.map((s) => slugify(s.title)).filter(Boolean)),
+    ];
+    if (slugs.length > 0) {
+      serviceUrls = slugs.map((slug) => ({
+        url: `${BASE_URL}/services/${slug}`,
+        lastModified,
+        changeFrequency: "monthly",
+        priority: 0.8,
       }));
     }
   } catch {
-    // DB unreachable (e.g. docker build) — fallback list already in place
+    // DB unreachable — fallback list already in place
   }
 
   return [
@@ -72,12 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1,
     },
-    ...SERVICE_SLUGS.map((slug) => ({
-      url: `${BASE_URL}/services/${slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    ...serviceUrls,
     ...blogUrls,
     {
       url: `${BASE_URL}/privacy-policy`,

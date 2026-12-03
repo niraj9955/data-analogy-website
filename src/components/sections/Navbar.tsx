@@ -9,13 +9,18 @@ import type { NavLinkData } from "@/lib/types";
  * Fixed navbar with an always-on solid dark navy background.
  * The hero slider (and the rest of the page) scrolls beneath it,
  * but slide content is padded to start below the bar — no overlap.
+ *
+ * linkPrefix: prefix for every anchor href ("/" on detail pages so
+ * #home / #contact keep pointing at the homepage sections).
  */
 export function Navbar({
   navLinks,
   companyName,
+  linkPrefix = "",
 }: {
   navLinks: NavLinkData[];
   companyName: string;
+  linkPrefix?: string;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -23,7 +28,7 @@ export function Navbar({
     <nav className="fixed top-0 left-0 right-0 z-50 bg-[#071629]/95 backdrop-blur-md shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          <a href="#home" className="flex items-center gap-2">
+          <a href={`${linkPrefix}#home`} className="flex items-center gap-2">
             <div className="font-display text-xl lg:text-2xl font-bold tracking-tight text-white">
               {companyName}
             </div>
@@ -33,13 +38,13 @@ export function Navbar({
             {navLinks.map((link) => (
               <a
                 key={link.id}
-                href={link.href}
+                href={`${linkPrefix}${link.href}`}
                 className="text-sm font-medium text-white/90 hover:text-white transition-colors duration-300 hover:opacity-80"
               >
                 {link.label}
               </a>
             ))}
-            <a href="#contact">
+            <a href={`${linkPrefix}#contact`}>
               <Button
                 size="sm"
                 className="bg-cyan-600 hover:bg-cyan-700 text-white rounded-full px-6"
@@ -65,14 +70,14 @@ export function Navbar({
             {navLinks.map((link) => (
               <a
                 key={link.id}
-                href={link.href}
+                href={`${linkPrefix}${link.href}`}
                 onClick={() => setMobileOpen(false)}
                 className="block text-white/90 hover:text-white font-medium py-2"
               >
                 {link.label}
               </a>
             ))}
-            <a href="#contact" onClick={() => setMobileOpen(false)}>
+            <a href={`${linkPrefix}#contact`} onClick={() => setMobileOpen(false)}>
               <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-white rounded-full mt-2">
                 Get in Touch
               </Button>

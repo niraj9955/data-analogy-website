@@ -4,10 +4,12 @@
 
 import { BLOG_ARTICLES_PART1, type BlogArticle, type ArticleSection } from "./blog-articles-1";
 import { BLOG_ARTICLES_PART2 } from "./blog-articles-2";
+import { BLOG_ARTICLES_PART3 } from "./blog-articles-3";
 
 export type { BlogArticle, ArticleSection };
 
 export const BLOG_ARTICLES: Record<string, BlogArticle> = {
   ...BLOG_ARTICLES_PART1,
   ...BLOG_ARTICLES_PART2,
+  ...BLOG_ARTICLES_PART3,
 };
