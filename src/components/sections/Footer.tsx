@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Facebook, Youtube, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Linkedin } from "lucide-react";
 import type { SiteConfigData } from "@/lib/types";
 
 export function Footer({ siteConfig }: { siteConfig: SiteConfigData }) {
@@ -12,11 +12,11 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfigData }) {
   ];
 
   const socials = [
-    { icon: Facebook, label: "Facebook", href: "#" },
-    { icon: Youtube, label: "YouTube", href: "#" },
-    { icon: Twitter, label: "X (Twitter)", href: "#" },
-    { icon: Instagram, label: "Instagram", href: "#" },
-    { icon: Linkedin, label: "LinkedIn", href: "#" },
+    {
+      icon: Linkedin,
+      label: "Data Analogy on LinkedIn",
+      href: "https://www.linkedin.com/company/data-analogy-da/posts/",
+    },
   ];
 
   return (
@@ -50,6 +50,8 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfigData }) {
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="h-10 w-10 rounded-full border border-gray-800 flex items-center justify-center text-gray-500 hover:text-cyan-400 hover:border-cyan-400/60 hover:bg-cyan-400/5 transition-all duration-300"
               >
                 <social.icon size={17} />

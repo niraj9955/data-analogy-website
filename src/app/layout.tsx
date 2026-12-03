@@ -34,6 +34,7 @@ const jsonLd = [
     url: siteUrl,
     logo: `${siteUrl}/icon-512.png`,
     email: "contact@dataanalogy.com",
+    sameAs: ["https://www.linkedin.com/company/data-analogy-da/"],
     description:
       "Technology services company focused on SAP data migration, software development, and data analytics.",
   },
