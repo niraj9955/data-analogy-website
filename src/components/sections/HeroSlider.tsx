@@ -66,7 +66,7 @@ function BigNumber({ n, children }: { n: string; children: React.ReactNode }) {
     <motion.div variants={stagger} initial="hidden" animate="show" className="flex items-center gap-4 sm:gap-6">
       <motion.div
         variants={fadeUp}
-        className="relative leading-none font-black tracking-tighter"
+        className="relative leading-none font-heading font-bold tracking-tighter"
         style={{ color: YELLOW, fontSize: "clamp(5.5rem, 14vw, 11rem)" }}
       >
         {n}
@@ -255,7 +255,7 @@ function JourneyScene() {
       >
         <motion.span
           variants={fadeUp}
-          className="font-black leading-none tracking-tighter"
+          className="font-heading font-bold leading-none tracking-tighter"
           style={{ color: YELLOW, fontSize: "clamp(3rem, 8vw, 6rem)" }}
         >
           5
@@ -514,7 +514,7 @@ export function HeroSlider({
             >
               <motion.h2
                 variants={fadeUp}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6"
+                className="text-[40px] lg:text-[56px] font-bold text-white leading-[1.15] tracking-[-0.02em] mb-6"
               >
                 {siteConfig.heroTitle}
                 <br />
@@ -524,7 +524,7 @@ export function HeroSlider({
               </motion.h2>
               <motion.p
                 variants={fadeUp}
-                className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10"
+                className="text-lg text-gray-300 max-w-2xl mx-auto mb-10"
               >
                 {siteConfig.heroSubtitle}
               </motion.p>
@@ -537,7 +537,7 @@ export function HeroSlider({
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center rounded-full border border-white/40 bg-white/10 backdrop-blur px-8 py-3 text-base font-medium text-white hover:bg-white/20 transition-colors"
+                  className="inline-flex items-center justify-center rounded-full border border-white/40 bg-white/10 backdrop-blur px-8 py-3 text-base font-semibold text-white hover:bg-white/20 transition-colors"
                 >
                   Get in Touch
                 </a>
@@ -551,7 +551,7 @@ export function HeroSlider({
                   .filter((s) => s.label)
                   .map((stat) => (
                     <div key={stat.label}>
-                      <div className="text-2xl sm:text-3xl font-bold text-cyan-400">{stat.value}</div>
+                      <div className="text-2xl sm:text-3xl font-heading font-semibold text-cyan-400">{stat.value}</div>
                       <div className="text-sm text-gray-400 mt-1">{stat.label}</div>
                     </div>
                   ))}
@@ -600,7 +600,7 @@ export function HeroSlider({
       {/* per-slide CTA (hidden on small screens) — only remaining chrome */}
       <a
         href={SLIDE_CTAS[index].href}
-        className="absolute bottom-5 right-5 sm:right-8 z-30 hidden sm:inline-flex items-center gap-2 bg-[#1467d2] hover:bg-[#0f57b6] text-white text-sm font-medium rounded-full px-6 py-2.5 shadow-lg transition-colors"
+        className="absolute bottom-5 right-5 sm:right-8 z-30 hidden sm:inline-flex items-center gap-2 bg-[#1467d2] hover:bg-[#0f57b6] text-white text-sm font-semibold rounded-full px-6 py-2.5 shadow-lg transition-colors"
       >
         {SLIDE_CTAS[index].label}
         <ArrowRight size={15} />

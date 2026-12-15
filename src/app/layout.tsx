@@ -1,19 +1,32 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-// Inter — crisp neo-grotesque, the modern corporate standard for enterprise sites.
-// Excellent readability at all sizes, zero rendering quirks across platforms.
-const inter = Inter({
-  variable: "--font-inter",
+/*
+ * Typography system:
+ *   --font-heading → Plus Jakarta Sans (headings, stats, brand) — geometric, modern, enterprise-trustworthy
+ *   --font-body    → Inter (body, UI, forms) — the corporate readability standard
+ *   --font-mono    → JetBrains Mono (numbers, code)
+ * Variable fonts: full weight range, zero layout shift, display swap.
+ */
+const heading = Plus_Jakarta_Sans({
+  variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Inter({
+  variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
+  weight: "500",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const siteUrl = "https://www.dataanalogy.com";
@@ -81,7 +94,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${heading.variable} ${body.variable} ${mono.variable} antialiased bg-background text-foreground`}
       >
         {children}
         <Toaster />

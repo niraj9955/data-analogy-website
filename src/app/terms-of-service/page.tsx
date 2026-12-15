@@ -77,7 +77,7 @@ export default function TermsOfServicePage() {
         <p className="text-sm font-semibold text-cyan-700 uppercase tracking-wider mb-2">
           Legal
         </p>
-        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
+        <h1 className="text-[40px] lg:text-[56px] font-bold text-gray-900 mb-3">
           Terms of Service
         </h1>
         <p className="text-gray-500 mb-10">

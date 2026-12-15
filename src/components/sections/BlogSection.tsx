@@ -31,7 +31,7 @@ export function BlogSection({ blogs }: { blogs: BlogData[] }) {
               >
                 Insights
               </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+              <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900">
                 Blogs
               </h2>
             </div>

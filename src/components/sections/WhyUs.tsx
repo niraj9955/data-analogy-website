@@ -40,7 +40,7 @@ export function WhyUs({ siteConfig }: { siteConfig: SiteConfigData }) {
             <Badge className="mb-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30">
               Why Choose Us
             </Badge>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold mb-4">
               {siteConfig.whyUsTitle}
             </h2>
             <p className="text-gray-400 max-w-2xl mx-auto text-lg">

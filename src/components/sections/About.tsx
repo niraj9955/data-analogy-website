@@ -22,7 +22,7 @@ export function About({ siteConfig }: { siteConfig: SiteConfigData }) {
               >
                 About Us
               </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-6">
                 {siteConfig.aboutTitle}
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed">
@@ -42,7 +42,7 @@ export function About({ siteConfig }: { siteConfig: SiteConfigData }) {
               >
                 Our Expertise
               </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-6">
                 {siteConfig.whatWeDoTitle}
               </h2>
               <ul className="space-y-4">

@@ -59,7 +59,7 @@ export function ContactSection({ siteConfig }: { siteConfig: SiteConfigData }) {
               >
                 Get In Touch
               </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-6">
                 Let&apos;s Build Something Great Together
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">

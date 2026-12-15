@@ -188,7 +188,7 @@ export default async function ServiceDetailPage({
                 Our Services
               </p>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
+            <h1 className="text-[40px] lg:text-[56px] font-bold text-white leading-tight mb-4">
               {service.title.trim()}
             </h1>
             <p className="text-lg sm:text-xl text-white/75 max-w-3xl leading-relaxed">
@@ -208,7 +208,7 @@ export default async function ServiceDetailPage({
           </div>
 
           {/* offerings */}
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-8">
+          <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-8">
             What We Deliver
           </h2>
           <div className="grid sm:grid-cols-2 gap-5 mb-14">
@@ -229,7 +229,7 @@ export default async function ServiceDetailPage({
           {/* process */}
           {detail && (
             <>
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-8">
+              <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-8">
                 How We Work
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
@@ -245,7 +245,7 @@ export default async function ServiceDetailPage({
               </div>
 
               {/* benefits */}
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
+              <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-6">
                 Why Enterprises Choose Us
               </h2>
               <ul className="mb-14 space-y-3.5">
@@ -264,7 +264,7 @@ export default async function ServiceDetailPage({
             <div className="mb-14">
               <div className="flex items-center gap-3 mb-2">
                 <BookOpen size={20} className="text-cyan-600" />
-                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+                <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900">
                   Related Insights
                 </h2>
               </div>

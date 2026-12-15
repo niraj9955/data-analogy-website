@@ -33,7 +33,7 @@ export function IndustriesSection({ industries }: { industries: IndustryData[] }
             >
               Industries
             </Badge>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-4">
               Industries We Serve
             </h2>
           </div>

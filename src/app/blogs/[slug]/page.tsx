@@ -222,7 +222,7 @@ export default async function BlogDetailPage({
               <ArrowLeft size={16} /> Back to Blogs
             </Link>
             <Badge className="bg-cyan-600 text-white mb-4">{blog.category}</Badge>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight mb-6">
+            <h1 className="text-[40px] lg:text-[56px] font-bold text-white leading-tight mb-6">
               {blog.title}
             </h1>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/60">

@@ -26,7 +26,7 @@ export function ServicesSection({ services }: { services: ServiceData[] }) {
             >
               What We Offer
             </Badge>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-4">
               Our Services
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
