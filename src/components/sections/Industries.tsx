@@ -29,7 +29,7 @@ export function IndustriesSection({ industries }: { industries: IndustryData[] }
           <div className="text-center mb-16">
             <Badge
               variant="outline"
-              className="mb-4 border-cyan-200 text-cyan-700"
+              className="mb-4 border-cyan-200 text-cyan-700 uppercase tracking-[0.14em]"
             >
               Industries
             </Badge>

@@ -55,7 +55,7 @@ export function ContactSection({ siteConfig }: { siteConfig: SiteConfigData }) {
             <div>
               <Badge
                 variant="outline"
-                className="mb-4 border-cyan-200 text-cyan-700"
+                className="mb-4 border-cyan-200 text-cyan-700 uppercase tracking-[0.14em]"
               >
                 Get In Touch
               </Badge>

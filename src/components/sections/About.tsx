@@ -18,7 +18,7 @@ export function About({ siteConfig }: { siteConfig: SiteConfigData }) {
             <div>
               <Badge
                 variant="outline"
-                className="mb-4 border-cyan-200 text-cyan-700"
+                className="mb-4 border-cyan-200 text-cyan-700 uppercase tracking-[0.14em]"
               >
                 About Us
               </Badge>
@@ -38,7 +38,7 @@ export function About({ siteConfig }: { siteConfig: SiteConfigData }) {
             <div>
               <Badge
                 variant="outline"
-                className="mb-4 border-cyan-200 text-cyan-700"
+                className="mb-4 border-cyan-200 text-cyan-700 uppercase tracking-[0.14em]"
               >
                 Our Expertise
               </Badge>

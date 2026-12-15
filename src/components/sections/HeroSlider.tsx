@@ -551,7 +551,7 @@ export function HeroSlider({
                   .filter((s) => s.label)
                   .map((stat) => (
                     <div key={stat.label}>
-                      <div className="text-2xl sm:text-3xl font-heading font-semibold text-cyan-400">{stat.value}</div>
+                      <div className="text-2xl sm:text-3xl font-mono font-semibold text-cyan-400">{stat.value}</div>
                       <div className="text-sm text-gray-400 mt-1">{stat.label}</div>
                     </div>
                   ))}

@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, Sora, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
 /*
  * Typography system:
- *   --font-heading → Plus Jakarta Sans (headings, stats, brand) — geometric, modern, enterprise-trustworthy
+ *   --font-heading → Sora (headings, brand) — geometric tech-corporate face, the SAP/SaaS enterprise look
  *   --font-body    → Inter (body, UI, forms) — the corporate readability standard
- *   --font-mono    → JetBrains Mono (numbers, code)
+ *   --font-mono    → JetBrains Mono (numbers, stats, code)
  * Variable fonts: full weight range, zero layout shift, display swap.
  */
-const heading = Plus_Jakarta_Sans({
+const heading = Sora({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",

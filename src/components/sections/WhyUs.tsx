@@ -37,7 +37,7 @@ export function WhyUs({ siteConfig }: { siteConfig: SiteConfigData }) {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="text-center mb-16">
-            <Badge className="mb-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30">
+            <Badge className="mb-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30 uppercase tracking-[0.14em]">
               Why Choose Us
             </Badge>
             <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold mb-4">
