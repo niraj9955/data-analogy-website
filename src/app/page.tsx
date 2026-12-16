@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import type { InitData } from "@/lib/types";
 import { LoadingScreen } from "@/components/sections/LoadingScreen";
 import { Navbar } from "@/components/sections/Navbar";
-import { HeroSlider } from "@/components/sections/HeroSlider";
+import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { ServicesSection } from "@/components/sections/Services";
 import { PillarsSection } from "@/components/sections/Pillars";
@@ -43,7 +43,7 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col">
       <Navbar navLinks={navLinks} companyName={siteConfig.companyName} />
       <main className="flex-1">
-        <HeroSlider siteConfig={siteConfig} pillars={pillars} />
+        <Hero siteConfig={siteConfig} services={services} />
         <About siteConfig={siteConfig} />
         <ServicesSection services={services} />
         <PillarsSection pillars={pillars} />

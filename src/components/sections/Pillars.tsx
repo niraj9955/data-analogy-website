@@ -1,7 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Reveal } from "@/components/Reveal";
+import { Reveal, AccentLine } from "@/components/Reveal";
 import { getIcon, type LucideIcon } from "@/lib/icons";
 import type { PillarData } from "@/lib/types";
 
@@ -9,7 +9,7 @@ export function PillarsSection({ pillars }: { pillars: PillarData[] }) {
   return (
     <section id="pillars" className="py-20 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal variant="left">
           <div className="text-center mb-16">
             <Badge
               variant="outline"
@@ -20,6 +20,7 @@ export function PillarsSection({ pillars }: { pillars: PillarData[] }) {
             <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-4">
               Our {pillars.length} Pillars of Engineering
             </h2>
+            <AccentLine className="mx-auto origin-center" />
           </div>
         </Reveal>
 
@@ -27,7 +28,7 @@ export function PillarsSection({ pillars }: { pillars: PillarData[] }) {
           {pillars.map((pillar, index) => {
             const Icon: LucideIcon = getIcon(pillar.icon);
             return (
-              <Reveal key={pillar.id} delay={index * 0.12}>
+              <Reveal key={pillar.id} variant="down" delay={index * 0.12}>
               <div
                 className="group relative rounded-3xl overflow-hidden h-80 sm:h-96 cursor-pointer"
               >

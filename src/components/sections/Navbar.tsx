@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { NavLinkData } from "@/lib/types";
@@ -23,9 +24,15 @@ export function Navbar({
   linkPrefix?: string;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const reduce = useReducedMotion();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#071629]/95 backdrop-blur-md shadow-lg">
+    <motion.nav
+      className="fixed top-0 left-0 right-0 z-50 bg-[#071629]/95 backdrop-blur-md shadow-lg"
+      initial={reduce ? false : { y: -70, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           <a href={`${linkPrefix}#home`} className="flex items-center gap-2">
@@ -85,6 +92,6 @@ export function Navbar({
           </div>
         </div>
       )}
-    </nav>
+    </motion.nav>
   );
 }

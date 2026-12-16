@@ -48,10 +48,10 @@ export function ContactSection({ siteConfig }: { siteConfig: SiteConfigData }) {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-gray-50">
+    <section id="contact" className="py-20 lg:py-28 bg-gray-50 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          <Reveal>
+          <Reveal variant="left">
             <div>
               <Badge
                 variant="outline"
@@ -95,7 +95,7 @@ export function ContactSection({ siteConfig }: { siteConfig: SiteConfigData }) {
             </div>
           </Reveal>
 
-          <Reveal delay={0.15}>
+          <Reveal variant="right" delay={0.15}>
           <Card className="border-gray-100 shadow-lg">
             <CardContent className="p-6 sm:p-8">
               <form onSubmit={handleSubmit} className="space-y-5">

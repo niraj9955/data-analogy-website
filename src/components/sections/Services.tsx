@@ -7,7 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Reveal } from "@/components/Reveal";
+import { Reveal, AccentLine } from "@/components/Reveal";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { slugify } from "@/lib/slug";
@@ -18,7 +18,7 @@ export function ServicesSection({ services }: { services: ServiceData[] }) {
   return (
     <section id="services" className="py-20 lg:py-28 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal variant="left">
           <div className="text-center mb-16">
             <Badge
               variant="outline"
@@ -29,6 +29,7 @@ export function ServicesSection({ services }: { services: ServiceData[] }) {
             <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-4">
               Our Services
             </h2>
+            <AccentLine className="mx-auto origin-center mb-6" />
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               End-to-end technology solutions tailored to scale your enterprise.
             </p>
@@ -39,7 +40,7 @@ export function ServicesSection({ services }: { services: ServiceData[] }) {
           {services.map((service, index) => {
             const Icon: LucideIcon = getIcon(service.icon);
             return (
-              <Reveal key={service.id} delay={(index % 3) * 0.12}>
+              <Reveal key={service.id} variant="down" delay={(index % 3) * 0.12}>
               <Link
                 href={`/services/${slugify(service.title)}`}
                 className="block h-full"

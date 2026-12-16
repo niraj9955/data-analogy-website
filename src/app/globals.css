@@ -161,8 +161,3 @@
   }
 }
 
-/* HeroSlider — 3D pillar ring spin */
-@keyframes hero-ring-spin {
-  from { transform: rotateY(0deg); }
-  to   { transform: rotateY(360deg); }
-}

@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Reveal } from "@/components/Reveal";
+import { Reveal, AccentLine } from "@/components/Reveal";
 import { getIcon, type LucideIcon } from "@/lib/icons";
 import type { IndustryData } from "@/lib/types";
 
@@ -25,7 +25,7 @@ export function IndustriesSection({ industries }: { industries: IndustryData[] }
   return (
     <section id="industries" className="py-20 lg:py-28 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal variant="left">
           <div className="text-center mb-16">
             <Badge
               variant="outline"
@@ -36,11 +36,12 @@ export function IndustriesSection({ industries }: { industries: IndustryData[] }
             <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900 mb-4">
               Industries We Serve
             </h2>
+            <AccentLine className="mx-auto origin-center" />
           </div>
         </Reveal>
 
         {/* Desktop Carousel */}
-        <Reveal>
+        <Reveal variant="zoom">
         <div className="hidden lg:flex items-center justify-center gap-4">
           <button
             onClick={prev}
@@ -110,9 +111,9 @@ export function IndustriesSection({ industries }: { industries: IndustryData[] }
         </Reveal>
 
         {/* Mobile: Scrollable Grid */}
-        <Reveal>
+        <Reveal variant="zoom" className="lg:hidden">
         <div
-          className="lg:hidden grid grid-cols-2 sm:grid-cols-3 gap-4 max-h-96 overflow-y-auto pr-2"
+          className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-h-96 overflow-y-auto pr-2"
           style={{
             scrollbarWidth: "thin",
             scrollbarColor: "#cbd5e1 transparent",

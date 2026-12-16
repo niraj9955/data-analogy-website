@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Reveal } from "@/components/Reveal";
+import { Reveal, AccentLine } from "@/components/Reveal";
 import type { BlogData } from "@/lib/types";
 
 export function BlogSection({ blogs }: { blogs: BlogData[] }) {
@@ -22,7 +22,7 @@ export function BlogSection({ blogs }: { blogs: BlogData[] }) {
   return (
     <section id="blog" className="py-20 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal variant="left">
           <div className="flex items-end justify-between mb-12">
             <div>
               <Badge
@@ -34,6 +34,7 @@ export function BlogSection({ blogs }: { blogs: BlogData[] }) {
               <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold text-gray-900">
                 Blogs
               </h2>
+              <AccentLine className="origin-left mt-4" />
             </div>
             <div className="hidden sm:flex gap-2">
               <button

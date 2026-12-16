@@ -3,7 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Reveal } from "@/components/Reveal";
+import { Reveal, AccentLine } from "@/components/Reveal";
 import { getIcon, type LucideIcon } from "@/lib/icons";
 import type { SiteConfigData } from "@/lib/types";
 
@@ -35,7 +35,7 @@ export function WhyUs({ siteConfig }: { siteConfig: SiteConfigData }) {
     <section className="py-20 lg:py-28 bg-gray-900 text-white relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-cyan-900/20 to-transparent" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal variant="left">
           <div className="text-center mb-16">
             <Badge className="mb-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30 uppercase tracking-[0.14em]">
               Why Choose Us
@@ -43,6 +43,7 @@ export function WhyUs({ siteConfig }: { siteConfig: SiteConfigData }) {
             <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold mb-4">
               {siteConfig.whyUsTitle}
             </h2>
+            <AccentLine className="mx-auto origin-center mb-6" />
             <p className="text-gray-400 max-w-2xl mx-auto text-lg">
               {siteConfig.whyUsSubtitle}
             </p>
@@ -53,7 +54,7 @@ export function WhyUs({ siteConfig }: { siteConfig: SiteConfigData }) {
           {reasons.map((reason, index) => {
             const Icon: LucideIcon = getIcon(reason.icon);
             return (
-              <Reveal key={reason.title} delay={index * 0.12}>
+              <Reveal key={reason.title} variant="down" delay={index * 0.12}>
               <div
                 className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-colors duration-300"
               >
