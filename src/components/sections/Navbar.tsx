@@ -46,15 +46,15 @@ export function Navbar({
               <a
                 key={link.id}
                 href={`${linkPrefix}${link.href}`}
-                className="text-sm font-medium text-white/90 hover:text-white transition-colors duration-300 hover:opacity-80"
+                className="text-base font-medium text-white/85 hover:text-white transition-colors duration-300"
               >
                 {link.label}
               </a>
             ))}
             <a href={`${linkPrefix}#contact`}>
               <Button
-                size="sm"
-                className="bg-cyan-600 hover:bg-cyan-700 text-white rounded-full px-6"
+                size="lg"
+                className="bg-cyan-600 hover:bg-cyan-700 text-white rounded-full px-7 text-base font-semibold"
               >
                 Get in Touch
               </Button>
@@ -85,7 +85,7 @@ export function Navbar({
               </a>
             ))}
             <a href={`${linkPrefix}#contact`} onClick={() => setMobileOpen(false)}>
-              <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-white rounded-full mt-2">
+              <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-white rounded-full mt-2 text-base">
                 Get in Touch
               </Button>
             </a>

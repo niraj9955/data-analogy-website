@@ -156,10 +156,7 @@ function PipelineVisual({ siteConfig }: { siteConfig: SiteConfigData }) {
         {/* panel header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
           <div className="flex items-center gap-2.5">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-60 animate-ping" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400" />
-            </span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400" />
             <p className="text-white/90 text-sm font-semibold tracking-wide">Live Data Pipeline</p>
           </div>
           <p className="text-white/40 text-[11px] font-mono">pipeline → insight</p>
@@ -179,7 +176,7 @@ function PipelineVisual({ siteConfig }: { siteConfig: SiteConfigData }) {
                 <s.icon className="text-cyan-300" size={17} />
               </div>
               <p className="text-white/70 text-[11px] font-medium tracking-wide">{s.label}</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-400/80" />
             </motion.div>
           ))}
         </div>
@@ -340,7 +337,7 @@ export function Hero({
             transition={{ duration: 0.65, delay: 0.15, ease: EASE }}
             className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 mb-6"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/80" />
             <span className="text-cyan-300 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em]">
               {siteConfig.heroBadge}
             </span>
@@ -369,7 +366,7 @@ export function Hero({
               <ChevronRight size={14} />
             </span>
             {typed}
-            <span className="inline-block w-[2px] h-[1.05em] ml-1 align-text-bottom bg-cyan-300 animate-pulse" />
+            <span className="inline-block w-[2px] h-[1.05em] ml-1 align-text-bottom bg-cyan-300/80" />
           </motion.p>
 
           {/* subtitle */}
