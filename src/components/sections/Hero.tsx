@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronRight, Database, FileText, Globe, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -70,9 +70,16 @@ function RevealWords({
 function useTypewriter(words: string[]) {
   const [text, setText] = useState("");
   const reduce = useReducedMotion();
+  /* BUGFIX: `words` was a fresh array instance on every Hero re-render (the
+     hook's own setText re-renders Hero), so this effect restarted every ~1s
+     and the typed text never got past 2 chars ("SA"). Depend on the joined
+     word list instead — restart only when the words truly change. */
+  const listKey = JSON.stringify(words);
+  const listRef = useRef(words);
+  listRef.current = words;
 
   useEffect(() => {
-    const list = words.length ? words : FALLBACK_WORDS;
+    const list = listRef.current.length ? listRef.current : FALLBACK_WORDS;
     if (reduce) {
       setText(list[0]);
       return;
@@ -110,7 +117,7 @@ function useTypewriter(words: string[]) {
     };
     timer = window.setTimeout(tick, 1000);
     return () => window.clearTimeout(timer);
-  }, [words, reduce]);
+  }, [listKey, reduce]);
 
   return text;
 }
@@ -275,10 +282,13 @@ export function Hero({
 }) {
   const reduce = useReducedMotion();
 
-  const typewriterWords =
-    services.length > 0
-      ? services.slice(0, 5).map((s) => s.title)
-      : FALLBACK_WORDS;
+  const typewriterWords = useMemo(
+    () =>
+      services.length > 0
+        ? services.slice(0, 5).map((s) => s.title)
+        : FALLBACK_WORDS,
+    [services]
+  );
   const typed = useTypewriter(typewriterWords);
 
   const stats = [
