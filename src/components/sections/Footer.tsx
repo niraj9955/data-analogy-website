@@ -15,7 +15,7 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfigData }) {
     {
       icon: Linkedin,
       label: "Data Analogy on LinkedIn",
-      href: "https://www.linkedin.com/company/data-analogy-da/posts/",
+      href: "https://www.linkedin.com/company/data-analogy-da/",
     },
   ];
 
