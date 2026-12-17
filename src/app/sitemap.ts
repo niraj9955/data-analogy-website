@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 import { BLOG_META } from "@/lib/blog-meta";
+import { FALLBACK_INDUSTRIES } from "@/lib/industry-details";
 import { slugify } from "@/lib/slug";
 
 const BASE_URL = "https://www.dataanalogy.com";
@@ -14,6 +15,9 @@ const FALLBACK_SERVICE_SLUGS = [
   "data-analytics",
   "tech-consulting",
 ];
+
+// Industry detail pages — DB-driven when possible, static fallback otherwise
+const FALLBACK_INDUSTRY_SLUGS = FALLBACK_INDUSTRIES.map((i) => slugify(i.name));
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
@@ -40,6 +44,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
     priority: 0.6,
   }));
+
+  // ── Industries: slugs from the LIVE industry names (admin can rename them),
+  // falling back to the static list when the DB is unreachable ────────────────
+  let industryUrls: MetadataRoute.Sitemap = FALLBACK_INDUSTRY_SLUGS.filter(Boolean).map((slug) => ({
+    url: `${BASE_URL}/industries/${slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+  try {
+    const industries = await db.industry.findMany({
+      where: { active: true },
+      select: { name: true },
+    });
+    const indSlugs = [
+      ...new Set(industries.map((i) => slugify(i.name)).filter(Boolean)),
+    ];
+    if (indSlugs.length > 0) {
+      industryUrls = indSlugs.map((slug) => ({
+        url: `${BASE_URL}/industries/${slug}`,
+        lastModified,
+        changeFrequency: "monthly",
+        priority: 0.7,
+      }));
+    }
+  } catch {
+    // DB unreachable — fallback list already in place
+  }
 
   // ── Services: slugs from the LIVE service titles (admin can rename them),
   // falling back to the static list when the DB is unreachable ────────────────
@@ -77,6 +109,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     ...serviceUrls,
+    ...industryUrls,
     ...blogUrls,
     {
       url: `${BASE_URL}/privacy-policy`,

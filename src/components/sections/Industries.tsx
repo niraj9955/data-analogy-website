@@ -1,11 +1,17 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Reveal, AccentLine } from "@/components/Reveal";
 import { getIcon, type LucideIcon } from "@/lib/icons";
+import { slugify } from "@/lib/slug";
 import type { IndustryData } from "@/lib/types";
+
+function industryHref(name: string) {
+  return `/industries/${slugify(name)}`;
+}
 
 export function IndustriesSection({ industries }: { industries: IndustryData[] }) {
   const [active, setActive] = useState(0);
@@ -57,25 +63,8 @@ export function IndustriesSection({ industries }: { industries: IndustryData[] }
               const isMain = offset === 0;
               const isSide = Math.abs(offset) === 1;
               const Icon: LucideIcon = getIcon(item.icon);
-              return (
-                <div
-                  key={`${item.id}-${offset}`}
-                  className={`relative rounded-3xl overflow-hidden transition-all duration-500 cursor-pointer ${
-                    isMain
-                      ? "w-64 h-80 scale-100 shadow-xl z-10"
-                      : isSide
-                      ? "w-52 h-64 opacity-75 scale-95"
-                      : "w-44 h-52 opacity-50 scale-90"
-                  }`}
-                  style={{
-                    backgroundImage: `url(${item.image})`,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                  }}
-                  onClick={() =>
-                    setActive((active + offset + industries.length) % industries.length)
-                  }
-                >
+              const cardInner = (
+                <>
                   <div className="absolute inset-0 bg-black/50" />
                   <div className="relative h-full flex flex-col items-center justify-center p-4 text-center">
                     <Icon
@@ -95,6 +84,45 @@ export function IndustriesSection({ industries }: { industries: IndustryData[] }
                       </p>
                     )}
                   </div>
+                  {isMain && (
+                    <span className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-cyan-600/90 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg">
+                      View Details <ArrowUpRight size={13} />
+                    </span>
+                  )}
+                </>
+              );
+              const cardStyle = {
+                backgroundImage: `url(${item.image})`,
+                backgroundSize: "cover" as const,
+                backgroundPosition: "center" as const,
+              };
+              const cardClasses = `relative rounded-3xl overflow-hidden transition-all duration-500 ${
+                isMain
+                  ? "w-64 h-80 scale-100 shadow-xl z-10 cursor-pointer ring-2 ring-cyan-400/60 hover:shadow-2xl hover:scale-[1.02]"
+                  : isSide
+                  ? "w-52 h-64 opacity-75 scale-95 cursor-pointer"
+                  : "w-44 h-52 opacity-50 scale-90 cursor-pointer"
+              }`;
+              return isMain ? (
+                <Link
+                  key={`${item.id}-${offset}`}
+                  href={industryHref(item.name)}
+                  className={cardClasses}
+                  style={cardStyle}
+                  aria-label={`Open ${item.name} industry page`}
+                >
+                  {cardInner}
+                </Link>
+              ) : (
+                <div
+                  key={`${item.id}-${offset}`}
+                  className={cardClasses}
+                  style={cardStyle}
+                  onClick={() =>
+                    setActive((active + offset + industries.length) % industries.length)
+                  }
+                >
+                  {cardInner}
                 </div>
               );
             })}
@@ -122,22 +150,27 @@ export function IndustriesSection({ industries }: { industries: IndustryData[] }
           {industries.map((item) => {
             const Icon: LucideIcon = getIcon(item.icon);
             return (
-              <div
+              <Link
                 key={item.id}
-                className="relative rounded-2xl overflow-hidden h-40 sm:h-48"
+                href={industryHref(item.name)}
+                className="group relative rounded-2xl overflow-hidden h-40 sm:h-48"
+                aria-label={`Open ${item.name} industry page`}
               >
                 <div
-                  className="absolute inset-0 bg-cover bg-center"
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
                   style={{ backgroundImage: `url(${item.image})` }}
                 />
-                <div className="absolute inset-0 bg-black/55" />
+                <div className="absolute inset-0 bg-black/55 group-hover:bg-black/45 transition-colors" />
                 <div className="relative h-full flex flex-col items-center justify-center p-3 text-center">
                   <Icon className="text-white drop-shadow mb-2" size={32} />
                   <h3 className="font-bold text-white text-sm drop-shadow">
                     {item.name}
                   </h3>
+                  <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-cyan-600/85 px-2.5 py-1 text-[10px] font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                    View Details <ArrowUpRight size={11} />
+                  </span>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
