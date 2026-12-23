@@ -1,8 +1,4 @@
-"use client";
-
-import { useState, useEffect, useCallback } from "react";
-import type { InitData } from "@/lib/types";
-import { LoadingScreen } from "@/components/sections/LoadingScreen";
+import { getInitData } from "@/lib/init-data";
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -14,30 +10,14 @@ import { WhyUs } from "@/components/sections/WhyUs";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/sections/Footer";
 
-export default function HomePage() {
-  const [data, setData] = useState<InitData | null>(null);
-  const [loading, setLoading] = useState(true);
+// SSR at request time — the full homepage HTML (hero, services, industries,
+// blogs, footer) is in the server response, crawlable without JS execution.
+// DB unreachable? getInitData() falls back to static seed content.
+export const dynamic = "force-dynamic";
 
-  const fetchData = useCallback(async () => {
-    try {
-      const res = await fetch("/api/init");
-      if (res.ok) {
-        const json = await res.json();
-        setData(json);
-      }
-    } catch (err) {
-      console.error("Failed to fetch data:", err);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => { fetchData(); }, [fetchData]);
-
-  if (loading) return <LoadingScreen />;
-  if (!data) return <div className="min-h-screen flex items-center justify-center"><p className="text-gray-500 text-lg">Failed to load site data.</p></div>;
-
-  const { siteConfig, services, pillars, industries, blogs, navLinks } = data;
+export default async function HomePage() {
+  const { siteConfig, services, pillars, industries, blogs, navLinks } =
+    await getInitData();
 
   return (
     <div className="min-h-screen flex flex-col">
