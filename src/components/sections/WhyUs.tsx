@@ -32,11 +32,11 @@ export function WhyUs({ siteConfig }: { siteConfig: SiteConfigData }) {
   ];
 
   return (
-    <section className="py-20 lg:py-28 bg-gray-900 text-white relative overflow-hidden">
+    <section className="py-12 lg:py-16 bg-gray-900 text-white relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-cyan-900/20 to-transparent" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal variant="left">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 lg:mb-12">
             <Badge className="mb-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30 uppercase tracking-[0.14em]">
               Why Choose Us
             </Badge>

@@ -11,7 +11,7 @@ export function About({ siteConfig }: { siteConfig: SiteConfigData }) {
     : [];
 
   return (
-    <section id="about" className="py-20 lg:py-28 bg-white overflow-x-clip">
+    <section id="about" className="py-12 lg:py-16 bg-white overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           <Reveal variant="left">

@@ -336,7 +336,7 @@ export function Hero({
       </div>
 
       <div
-        className={`relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${NAV_CLEAR} pb-16 lg:pb-20 grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-10 items-center`}
+        className={`relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${NAV_CLEAR} pb-14 lg:pb-16 grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-10 items-center`}
       >
         {/* ── left: font-animated copy ── */}
         <div className="text-center lg:text-left">

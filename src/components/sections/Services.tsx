@@ -16,10 +16,10 @@ import type { ServiceData } from "@/lib/types";
 
 export function ServicesSection({ services }: { services: ServiceData[] }) {
   return (
-    <section id="services" className="py-20 lg:py-28 bg-gray-50">
+    <section id="services" className="py-12 lg:py-16 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal variant="left">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 lg:mb-12">
             <Badge
               variant="outline"
               className="mb-4 border-cyan-200 text-cyan-700 uppercase tracking-[0.14em]"

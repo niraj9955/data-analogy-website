@@ -20,10 +20,10 @@ export function BlogSection({ blogs }: { blogs: BlogData[] }) {
   };
 
   return (
-    <section id="blog" className="py-20 lg:py-28 bg-white">
+    <section id="blog" className="py-12 lg:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal variant="left">
-          <div className="flex items-end justify-between mb-12">
+          <div className="flex items-end justify-between mb-10">
             <div>
               <Badge
                 variant="outline"
