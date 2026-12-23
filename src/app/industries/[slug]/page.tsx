@@ -134,7 +134,13 @@ export async function generateMetadata({
       title: `${industry.name.trim()} Industry Solutions | Data Analogy`,
       description: industry.desc,
       url: `${SITE_URL}/industries/${slug}`,
-      images: [{ url: industry.image }],
+      images: [{ url: industry.image, width: 1200, height: 630, alt: `${industry.name.trim()} — Data Analogy` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${industry.name.trim()} Industry Solutions | Data Analogy`,
+      description: industry.desc,
+      images: [industry.image],
     },
   };
 }

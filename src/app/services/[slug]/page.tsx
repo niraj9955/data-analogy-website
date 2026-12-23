@@ -105,6 +105,20 @@ export async function generateMetadata({
       title: `${service.title.trim()} Services | Data Analogy`,
       description: service.desc,
       url: `${SITE_URL}/services/${slug}`,
+      images: [
+        {
+          url: `${SITE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: `${service.title.trim()} Services — Data Analogy`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${service.title.trim()} Services | Data Analogy`,
+      description: service.desc,
+      images: [`${SITE_URL}/og-image.png`],
     },
   };
 }

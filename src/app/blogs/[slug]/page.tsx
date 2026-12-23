@@ -113,6 +113,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const blog = (await getBlog(slug)) ?? staticBlog(slug);
   if (!blog) return { title: "Blog | Data Analogy" };
+  const ogImage = blog.image
+    ? blog.image.startsWith("http")
+      ? blog.image
+      : `${SITE_URL}${blog.image}`
+    : `${SITE_URL}/og-image.png`;
   return {
     title: `${blog.title} | Data Analogy`,
     description: blog.excerpt,
@@ -123,6 +128,13 @@ export async function generateMetadata({
       type: "article",
       publishedTime: blog.date,
       url: `${SITE_URL}/blogs/${slug}`,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: blog.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: blog.title,
+      description: blog.excerpt,
+      images: [ogImage],
     },
   };
 }

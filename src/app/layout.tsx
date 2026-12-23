@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Sora, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -30,6 +32,10 @@ const mono = JetBrains_Mono({
 });
 
 const siteUrl = "https://www.dataanalogy.com";
+const OG_IMAGE = "/og-image.png"; // 1200x630 branded share preview
+const SITE_TITLE = "Data Analogy – Turning Enterprise Data Into Scalable Solutions";
+const SITE_DESCRIPTION =
+  "Data Analogy is a technology services company helping organizations manage, migrate, and make sense of their data — SAP Data Migration, Software Development, and Data Analytics solutions.";
 
 const jsonLd = [
   {
@@ -56,9 +62,8 @@ const jsonLd = [
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   // Brand-first, exact-match title — users search "data analogy" (two words)
-  title: "Data Analogy – Turning Enterprise Data Into Scalable Solutions",
-  description:
-    "Data Analogy is a technology services company helping organizations manage, migrate, and make sense of their data — SAP Data Migration, Software Development, and Data Analytics solutions.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: [
     "Data Analogy",
     "DataAnalogy",
@@ -72,11 +77,26 @@ export const metadata: Metadata = {
   authors: [{ name: "Data Analogy" }],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Data Analogy – Turning Enterprise Data Into Scalable Solutions",
+    title: SITE_TITLE,
     description:
       "Technology services company focused on SAP data migration, software development, and data analytics.",
     type: "website",
     siteName: "Data Analogy",
+    url: siteUrl,
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Data Analogy — Turning Enterprise Data Into Scalable Solutions",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
@@ -98,6 +118,10 @@ export default function RootLayout({
       >
         {children}
         <Toaster />
+        {/* Vercel Analytics: page views + referrers, zero-config on Vercel.
+            Speed Insights: real-user Core Web Vitals (LCP/CLS/INP) → dashboard. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
