@@ -18,7 +18,7 @@ export const BLOG_META: Record<string, BlogMeta> = {
   // ── SAP & Data ──────────────────────────────────────────────────────────
   "sap-data-migration": {
     title: "SAP Data Migration: Key Challenges and Best Practices",
-    excerpt: "SAP data migration is a critical process for enterprises modernizing their systems.",
+    excerpt: "A practical guide to SAP data migration: the key challenges, cutover discipline, and the best practices that make S/4HANA migrations zero-loss and auditable.",
     category: "SAP & Data",
     author: T,
     date: "2025-06-12T09:00:00.000Z",
@@ -89,6 +89,14 @@ export const BLOG_META: Record<string, BlogMeta> = {
     author: T,
     date: "2026-03-12T09:00:00.000Z",
     image: "/blogs/analytics-business-workflows.png",
+  },
+  "decisioning-analytics": {
+    title: "Decisioning Analytics: Turning Data Into Real-Time Business Decisions",
+    excerpt: "Decisioning analytics combines data, rules, and ML to automate high-stakes business decisions — use cases, architecture, and adoption best practices.",
+    category: "Data Analytics",
+    author: T,
+    date: "2026-12-23T09:00:00.000Z",
+    image: "/blogs/decisioning-analytics.png",
   },
   "data-centric-system-design": {
     title: "Data-Centric System Design: Build Around the Data, Not the Features",

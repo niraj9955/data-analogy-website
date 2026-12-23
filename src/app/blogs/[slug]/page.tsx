@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import type { BlogData } from "@/lib/types";
 import { BLOG_ARTICLES, type ArticleSection } from "@/lib/blog-articles";
 import { BLOG_META } from "@/lib/blog-meta";
+import { BLOG_FAQS, BLOG_FURTHER_LINKS } from "@/lib/blog-faqs";
 import { getChromeData } from "@/lib/site-chrome";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -185,6 +186,8 @@ export default async function BlogDetailPage({
       .join(" ") ?? blog.content;
   const minutes = readingMinutes(plainBody || blog.excerpt);
   const related = await getRelated(slug, blog.category);
+  const faqs = BLOG_FAQS[slug] ?? [];
+  const furtherLinks = BLOG_FURTHER_LINKS[slug] ?? [];
 
   const jsonLd = [
     {
@@ -212,6 +215,19 @@ export default async function BlogDetailPage({
         { "@type": "ListItem", position: 3, name: blog.title, item: `${SITE_URL}/blogs/${slug}` },
       ],
     },
+    ...(faqs.length > 0
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -282,6 +298,46 @@ export default async function BlogDetailPage({
                     {p}
                   </p>
                 ))}
+
+          {/* FAQ — also emitted as FAQPage JSON-LD above */}
+          {faqs.length > 0 && (
+            <section className="mt-10">
+              <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-5">
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-3">
+                {faqs.map((f) => (
+                  <div
+                    key={f.q}
+                    className="rounded-2xl border border-gray-200 bg-gray-50 px-6 py-5"
+                  >
+                    <h3 className="font-bold text-gray-900 mb-2">{f.q}</h3>
+                    <p className="text-gray-700 leading-relaxed text-[1.02rem]">{f.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Keep exploring — curated internal links */}
+          {furtherLinks.length > 0 && (
+            <div className="mt-10 rounded-2xl border border-cyan-100 bg-cyan-50/60 px-6 py-5">
+              <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-700 mb-3">
+                Keep Exploring
+              </h2>
+              <div className="flex flex-wrap gap-2.5">
+                {furtherLinks.map((l) => (
+                  <Link
+                    key={l.href + l.label}
+                    href={l.href}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:border-cyan-400 hover:text-cyan-700 transition-all"
+                  >
+                    {l.label} <ArrowRight size={14} />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* CTA */}
           <div className="mt-12 rounded-2xl bg-[#071629] p-8 text-center">
