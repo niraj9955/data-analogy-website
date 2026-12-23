@@ -211,7 +211,7 @@ export default async function BlogDetailPage({
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Blogs", item: `${SITE_URL}/#blog` },
+        { "@type": "ListItem", position: 2, name: "Blogs", item: `${SITE_URL}/blogs` },
         { "@type": "ListItem", position: 3, name: blog.title, item: `${SITE_URL}/blogs/${slug}` },
       ],
     },
@@ -244,7 +244,7 @@ export default async function BlogDetailPage({
         <div className="bg-[#071629] pt-24 lg:pt-28 pb-10">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <Link
-              href="/#blog"
+              href="/blogs"
               className="flex w-fit items-center gap-2 text-white/70 hover:text-white text-sm font-medium mb-6 transition-colors"
             >
               <ArrowLeft size={16} /> Back to Blogs

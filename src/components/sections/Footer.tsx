@@ -6,6 +6,7 @@ import type { SiteConfigData } from "@/lib/types";
 
 export function Footer({ siteConfig }: { siteConfig: SiteConfigData }) {
   const policyLinks = [
+    { label: "Blog", href: "/blogs" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms of Service", href: "/terms-of-service" },
     { label: "Disclaimer", href: "/terms-of-service#disclaimer" },

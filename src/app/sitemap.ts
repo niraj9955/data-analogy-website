@@ -110,6 +110,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...serviceUrls,
     ...industryUrls,
+    {
+      url: `${BASE_URL}/blogs`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
     ...blogUrls,
     {
       url: `${BASE_URL}/privacy-policy`,
