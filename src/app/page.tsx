@@ -10,10 +10,11 @@ import { WhyUs } from "@/components/sections/WhyUs";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/sections/Footer";
 
-// SSR at request time — the full homepage HTML (hero, services, industries,
-// blogs, footer) is in the server response, crawlable without JS execution.
+// ISR: the homepage is prerendered at build and served straight from the
+// CDN edge (fast TTFB globally). In the background it revalidates every 60s,
+// so admin edits appear within a minute. Full HTML stays crawlable, and
 // DB unreachable? getInitData() falls back to static seed content.
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function HomePage() {
   const { siteConfig, services, pillars, industries, blogs, navLinks } =

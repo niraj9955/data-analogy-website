@@ -18,8 +18,13 @@ import { Footer } from "@/components/sections/Footer";
 
 const SITE_URL = "https://www.dataanalogy.com";
 
-// Render at request time — never touches the DB during build (Docker-safe)
-export const dynamic = "force-dynamic";
+// ISR: all known industry detail pages are prerendered at build and served
+// from the CDN edge, revalidated in the background every 5 min.
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return Object.keys(INDUSTRY_DETAILS).map((slug) => ({ slug }));
+}
 
 function toIndustry(name: string, icon: string, desc: string, image: string, order: number): IndustryData {
   return {

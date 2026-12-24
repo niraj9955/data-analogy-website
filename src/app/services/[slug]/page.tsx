@@ -14,8 +14,14 @@ import { Footer } from "@/components/sections/Footer";
 
 const SITE_URL = "https://www.dataanalogy.com";
 
-// Render at request time — never touches the DB during build (Docker-safe)
-export const dynamic = "force-dynamic";
+// ISR: all known service pages are prerendered at build and served from the
+// CDN edge, revalidated in the background every 5 min. Slugs created later
+// via admin still render on demand and are then cached.
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return Object.keys(SERVICE_DETAILS).map((slug) => ({ slug }));
+}
 
 async function getServices(): Promise<ServiceData[]> {
   try {

@@ -104,7 +104,14 @@ export const BLOGS_SEED = [
 
 // ─── Auto-seed (fresh MongoDB on first visit) ───────────────────────────────
 
+let seedVerified = false;
+
 export async function ensureSeedData() {
+  // One-shot per serverless instance: skip the extra findFirst roundtrip on
+  // every render once we know the DB is seeded (revalidation calls still
+  // fetch fresh site data via fetchSiteData — only the seed *check* is cached).
+  if (seedVerified) return undefined;
+
   let siteConfig = await db.siteConfig.findFirst();
 
   if (!siteConfig) {
@@ -146,6 +153,7 @@ export async function ensureSeedData() {
     console.log("🎉 Auto-seed complete!");
   }
 
+  seedVerified = true;
   return siteConfig;
 }
 

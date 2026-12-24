@@ -6,6 +6,13 @@
 import { db } from "@/lib/db";
 import type { NavLinkData, SiteConfigData } from "@/lib/types";
 
+// 60s TTL cache for getChromeData — module-level, per serverless instance.
+let chromeCache: {
+  data: { siteConfig: SiteConfigData; navLinks: NavLinkData[] };
+  ts: number;
+} | null = null;
+const CHROME_TTL_MS = 60_000;
+
 const FALLBACK_NAV_LINKS: NavLinkData[] = [
   { id: "nav-home", label: "Home", href: "#home", order: 0, active: true },
   { id: "nav-about", label: "About", href: "#about", order: 1, active: true },
@@ -63,12 +70,18 @@ export async function getChromeData(): Promise<{
   siteConfig: SiteConfigData;
   navLinks: NavLinkData[];
 }> {
+  // 60s in-memory TTL cache: detail pages (blogs/services/industries) all
+  // need the same navbar/footer config. Avoids a MongoDB roundtrip per page
+  // render; admin edits still land within a minute.
+  if (chromeCache && Date.now() - chromeCache.ts < CHROME_TTL_MS) {
+    return chromeCache.data;
+  }
   try {
     const [config, links] = await Promise.all([
       db.siteConfig.findFirst(),
       db.navLink.findMany({ where: { active: true }, orderBy: { order: "asc" } }),
     ]);
-    return {
+    const data = {
       siteConfig: config
         ? {
             ...config,
@@ -78,6 +91,8 @@ export async function getChromeData(): Promise<{
         : FALLBACK_SITE_CONFIG,
       navLinks: links.length > 0 ? links : FALLBACK_NAV_LINKS,
     };
+    chromeCache = { data, ts: Date.now() };
+    return data;
   } catch {
     return { siteConfig: FALLBACK_SITE_CONFIG, navLinks: FALLBACK_NAV_LINKS };
   }

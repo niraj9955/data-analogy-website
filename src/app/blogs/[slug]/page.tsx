@@ -8,14 +8,24 @@ import type { BlogData } from "@/lib/types";
 import { BLOG_ARTICLES, type ArticleSection } from "@/lib/blog-articles";
 import { BLOG_META } from "@/lib/blog-meta";
 import { BLOG_FAQS, BLOG_FURTHER_LINKS } from "@/lib/blog-faqs";
+import { BLOGS_SEED } from "@/lib/init-data";
 import { getChromeData } from "@/lib/site-chrome";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 
 const SITE_URL = "https://www.dataanalogy.com";
 
-// Render at request time — never touches the DB during build (Docker-safe)
-export const dynamic = "force-dynamic";
+// ISR: every statically-known blog is prerendered at build and served from
+// the CDN edge; background revalidation every 5 min picks up admin edits.
+// DB-only slugs (created via admin later) still render on demand and are
+// cached after the first request.
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const slugs = new Set<string>(Object.keys(BLOG_META));
+  for (const b of BLOGS_SEED) slugs.add(b.slug);
+  return [...slugs].map((slug) => ({ slug }));
+}
 
 async function getBlog(slug: string): Promise<BlogData | null> {
   try {

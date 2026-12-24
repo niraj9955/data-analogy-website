@@ -10,9 +10,10 @@ import { Footer } from "@/components/sections/Footer";
 
 const SITE_URL = "https://www.dataanalogy.com";
 
-// Only static data (BLOG_META) — no DB access, but keep the same runtime
-// behaviour as the rest of the site for consistent chrome (navbar/footer).
-export const dynamic = "force-dynamic";
+// ISR: prerendered from static BLOG_META at build, revalidated in the
+// background every 5 min — served from the CDN edge instead of invoking
+// a serverless function on every request.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Blog & Insights | Data Analogy",
