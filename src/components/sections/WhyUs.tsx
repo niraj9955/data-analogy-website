@@ -26,7 +26,7 @@ export function WhyUs({ siteConfig }: { siteConfig: SiteConfigData }) {
     },
     {
       title: "Proven Track Record",
-      desc: "50+ projects delivered with 99.9% data accuracy across industries.",
+      desc: `${siteConfig.stat1Value} projects delivered with ${siteConfig.stat2Value} data accuracy across industries.`,
       icon: "Target" as const,
     },
   ];
